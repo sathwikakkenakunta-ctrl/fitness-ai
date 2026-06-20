@@ -1,0 +1,648 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>FITVERSE AI | Train Smarter. Eat Better. Transform Faster.</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="aravind.css">
+
+</head>
+<body>
+
+<!-- ===================================== -->
+<!-- LOADER -->
+<!-- ===================================== -->
+
+<div id="loader">
+    <div class="loader-logo">FITVERSE AI</div>
+</div>
+
+<!-- ===================================== -->
+<!-- PARTICLE BACKGROUND -->
+<!-- ===================================== -->
+
+<div id="particles-container"></div>
+
+<!-- ===================================== -->
+<!-- NAVBAR -->
+<!-- ===================================== -->
+
+<header class="navbar">
+
+    <div class="logo">
+        FITVERSE AI
+    </div>
+
+    <nav>
+        <ul>
+            <li><a href="#hero">Home</a></li>
+            <li><a href="#assessment">AI Analyzer</a></li>
+            <li><a href="#foods">Nutrition</a></li>
+            <li><a href="#diet">Diet AI</a></li>
+            <li><a href="#anatomy">Anatomy</a></li>
+            <li><a href="#exercise">Exercises</a></li>
+            <li><a href="#progress">Progress</a></li>
+        </ul>
+    </nav>
+
+    <button id="themeToggle">
+        🌙
+    </button>
+
+</header>
+
+<!-- ===================================== -->
+<!-- HERO SECTION -->
+<!-- ===================================== -->
+
+<section id="hero">
+
+    <div class="hero-content">
+
+        <h1>
+            Build Your Dream Physique With AI
+        </h1>
+
+        <p>
+            Train Smarter. Eat Better. Transform Faster.
+        </p>
+
+        <div class="hero-buttons">
+
+            <button class="primary-btn">
+                Start Assessment
+            </button>
+
+            <button class="secondary-btn">
+                Explore Exercises
+            </button>
+
+        </div>
+
+    </div>
+
+    <div class="hero-visual">
+
+        <div class="floating-dumbbell">🏋️</div>
+        <div class="floating-protein">🧬</div>
+        <div class="floating-fire">🔥</div>
+
+    </div>
+
+</section>
+
+<!-- ===================================== -->
+<!-- STATS -->
+<!-- ===================================== -->
+
+<section class="stats">
+
+    <div class="stat-card">
+        <h2>1000+</h2>
+        <p>Foods</p>
+    </div>
+
+    <div class="stat-card">
+        <h2>500+</h2>
+        <p>Exercises</p>
+    </div>
+
+    <div class="stat-card">
+        <h2>50+</h2>
+        <p>Calculators</p>
+    </div>
+
+    <div class="stat-card">
+        <h2>AI</h2>
+        <p>Powered</p>
+    </div>
+
+</section>
+
+<!-- ===================================== -->
+<!-- AI BODY ANALYZER -->
+<!-- ===================================== -->
+
+<section id="assessment">
+
+<h2 class="section-title">
+AI Body Analyzer
+</h2>
+
+<div class="glass-card">
+
+<form id="bodyForm">
+
+<select id="gender">
+<option>Male</option>
+<option>Female</option>
+</select>
+
+<input type="number" id="age" placeholder="Age">
+
+<input type="number" id="height" placeholder="Height (cm)">
+
+<input type="number" id="weight" placeholder="Weight (kg)">
+
+<select id="activity">
+
+<option value="1.2">Sedentary</option>
+<option value="1.375">Light Active</option>
+<option value="1.55">Moderate</option>
+<option value="1.725">Very Active</option>
+
+</select>
+
+<select id="goal">
+
+<option>Fat Loss</option>
+<option>Lean Muscle Gain</option>
+<option>Bulking</option>
+<option>Cutting</option>
+<option>Recomposition</option>
+
+</select>
+
+<button type="submit">
+Analyze
+</button>
+
+</form>
+
+</div>
+
+<div class="results-grid">
+
+<div class="result-box">
+<h3>BMI</h3>
+<span id="bmiResult">--</span>
+</div>
+
+<div class="result-box">
+<h3>BMR</h3>
+<span id="bmrResult">--</span>
+</div>
+
+<div class="result-box">
+<h3>TDEE</h3>
+<span id="tdeeResult">--</span>
+</div>
+
+<div class="result-box">
+<h3>Protein</h3>
+<span id="proteinResult">--</span>
+</div>
+
+<div class="result-box">
+<h3>Carbs</h3>
+<span id="carbResult">--</span>
+</div>
+
+<div class="result-box">
+<h3>Fat</h3>
+<span id="fatResult">--</span>
+</div>
+
+</div>
+
+<canvas id="macroChart"></canvas>
+
+</section>
+
+<!-- ===================================== -->
+<!-- FOOD DATABASE -->
+<!-- ===================================== -->
+
+<section id="foods">
+
+<h2 class="section-title">
+Nutrition Database
+</h2>
+
+<div class="food-controls">
+
+<input
+type="text"
+id="foodSearch"
+placeholder="Search foods..."
+>
+
+<select id="foodFilter">
+
+<option value="all">All Foods</option>
+<option value="highprotein">High Protein</option>
+<option value="lowcarb">Low Carb</option>
+<option value="weightloss">Weight Loss</option>
+<option value="bulking">Bulking</option>
+
+</select>
+
+</div>
+
+<div id="foodGrid"></div>
+
+</section>
+
+<!-- ===================================== -->
+<!-- AI DIET PLANNER -->
+<!-- ===================================== -->
+
+<section id="diet">
+
+<h2 class="section-title">
+AI Diet Planner
+</h2>
+
+<div class="glass-card">
+
+<input
+type="number"
+id="dietWeight"
+placeholder="Weight"
+>
+
+<select id="dietGoal">
+
+<option>Bulking</option>
+<option>Cutting</option>
+<option>Maintenance</option>
+
+</select>
+
+<select id="dietType">
+
+<option>Vegetarian</option>
+<option>Non Vegetarian</option>
+
+</select>
+
+<input
+type="number"
+id="budget"
+placeholder="Budget"
+>
+
+<button id="generateDiet">
+Generate Diet
+</button>
+
+</div>
+
+<div id="dietResult"></div>
+
+</section>
+
+<!-- ===================================== -->
+<!-- BULKING HUB -->
+<!-- ===================================== -->
+
+<section id="bulking">
+
+<h2 class="section-title">
+Bulking Mode
+</h2>
+
+<div class="card-grid">
+
+<div class="food-card">
+<h3>Rice</h3>
+<p>130 kcal / 100g</p>
+</div>
+
+<div class="food-card">
+<h3>Oats</h3>
+<p>389 kcal / 100g</p>
+</div>
+
+<div class="food-card">
+<h3>Peanut Butter</h3>
+<p>588 kcal / 100g</p>
+</div>
+
+<div class="food-card">
+<h3>Chicken</h3>
+<p>165 kcal / 100g</p>
+</div>
+
+<div class="food-card">
+<h3>Eggs</h3>
+<p>155 kcal / 100g</p>
+</div>
+
+<div class="food-card">
+<h3>Milk</h3>
+<p>42 kcal / 100ml</p>
+</div>
+
+</div>
+
+</section>
+
+<!-- ===================================== -->
+<!-- CUTTING HUB -->
+<!-- ===================================== -->
+
+<section id="cutting">
+
+<h2 class="section-title">
+Cutting Mode
+</h2>
+
+<div class="card-grid">
+
+<div class="food-card">Egg Whites</div>
+<div class="food-card">Fish</div>
+<div class="food-card">Greek Yogurt</div>
+<div class="food-card">Vegetables</div>
+<div class="food-card">Fruits</div>
+<div class="food-card">Lean Chicken</div>
+
+</div>
+
+</section>
+
+<!-- ===================================== -->
+<!-- HUMAN ANATOMY -->
+<!-- ===================================== -->
+
+<section id="anatomy">
+
+<h2 class="section-title">
+Interactive Anatomy Viewer
+</h2>
+
+<div class="anatomy-wrapper">
+
+<svg id="muscleBody" viewBox="0 0 400 700">
+
+<circle class="muscle" id="chest" cx="200" cy="170" r="50"/>
+<circle class="muscle" id="shoulders" cx="200" cy="110" r="40"/>
+<circle class="muscle" id="biceps" cx="130" cy="210" r="35"/>
+<circle class="muscle" id="triceps" cx="270" cy="210" r="35"/>
+<circle class="muscle" id="abs" cx="200" cy="280" r="40"/>
+<circle class="muscle" id="legs" cx="200" cy="500" r="60"/>
+
+</svg>
+
+</div>
+
+<div id="muscleExercises"></div>
+
+</section>
+
+<!-- ===================================== -->
+<!-- EXERCISE LIBRARY -->
+<!-- ===================================== -->
+
+<section id="exercise">
+
+<h2 class="section-title">
+Exercise Library
+</h2>
+
+<div id="exerciseGrid"></div>
+
+</section>
+
+<!-- ===================================== -->
+<!-- FORM ANIMATION -->
+<!-- ===================================== -->
+
+<section id="form-animation">
+
+<h2 class="section-title">
+Exercise Form Coach
+</h2>
+
+<div class="animation-container">
+
+<div id="stickman">
+<div class="head"></div>
+<div class="body"></div>
+<div class="arm-left"></div>
+<div class="arm-right"></div>
+<div class="leg-left"></div>
+<div class="leg-right"></div>
+</div>
+
+</div>
+
+<div class="tips-grid">
+
+<div>
+❌ Common Mistakes
+</div>
+
+<div>
+✅ Correct Form
+</div>
+
+<div>
+💨 Breathing Guide
+</div>
+
+</div>
+
+</section>
+
+<!-- ===================================== -->
+<!-- WORKOUT GENERATOR -->
+<!-- ===================================== -->
+
+<section id="workout">
+
+<h2 class="section-title">
+AI Workout Generator
+</h2>
+
+<select id="experience">
+
+<option>Beginner</option>
+<option>Intermediate</option>
+<option>Advanced</option>
+
+</select>
+
+<button id="generateWorkout">
+Generate Plan
+</button>
+
+<div id="workoutOutput"></div>
+
+</section>
+
+<!-- ===================================== -->
+<!-- PROGRESS TRACKER -->
+<!-- ===================================== -->
+
+<section id="progress">
+
+<h2 class="section-title">
+Progress Tracker
+</h2>
+
+<input
+type="number"
+id="trackWeight"
+placeholder="Weight"
+>
+
+<button id="saveProgress">
+Save Progress
+</button>
+
+<canvas id="progressChart"></canvas>
+
+</section>
+
+<!-- ===================================== -->
+<!-- WATER TRACKER -->
+<!-- ===================================== -->
+
+<section id="water">
+
+<h2 class="section-title">
+Water Tracker
+</h2>
+
+<div class="water-bottle">
+
+<div id="waterFill"></div>
+
+</div>
+
+<button id="drinkWater">
++250ml
+</button>
+
+<p id="waterText">
+0 / 3000 ml
+</p>
+
+</section>
+
+<!-- ===================================== -->
+<!-- STEP COUNTER -->
+<!-- ===================================== -->
+
+<section id="steps">
+
+<h2 class="section-title">
+Daily Activity
+</h2>
+
+<div class="step-box">
+
+<h1 id="stepCount">
+0
+</h1>
+
+<button id="simulateSteps">
+Add Steps
+</button>
+
+</div>
+
+</section>
+
+<!-- ===================================== -->
+<!-- FITNESS CALCULATORS -->
+<!-- ===================================== -->
+
+<section id="calculators">
+
+<h2 class="section-title">
+Fitness Calculators
+</h2>
+
+<div class="calculator-grid">
+
+<div class="calculator-card">
+BMI Calculator
+</div>
+
+<div class="calculator-card">
+BMR Calculator
+</div>
+
+<div class="calculator-card">
+TDEE Calculator
+</div>
+
+<div class="calculator-card">
+Protein Calculator
+</div>
+
+<div class="calculator-card">
+Body Fat Calculator
+</div>
+
+<div class="calculator-card">
+Ideal Weight Calculator
+</div>
+
+</div>
+
+</section>
+
+<!-- ===================================== -->
+<!-- GAMIFICATION -->
+<!-- ===================================== -->
+
+<section id="gamification">
+
+<h2 class="section-title">
+Level System
+</h2>
+
+<div class="xp-container">
+
+<div class="xp-bar">
+
+<div id="xpFill"></div>
+
+</div>
+
+</div>
+
+<p id="levelText">
+Level 1
+</p>
+
+<div class="badges">
+
+<span>🏆 First Workout</span>
+<span>🔥 7 Day Streak</span>
+<span>💪 30 Day Streak</span>
+
+</div>
+
+</section>
+
+<!-- ===================================== -->
+<!-- FOOTER -->
+<!-- ===================================== -->
+
+<footer>
+
+<h2>
+FITVERSE AI
+</h2>
+
+<p>
+Train Smarter. Eat Better. Transform Faster.
+</p>
+
+</footer>
+
+<script src="aravind.js"></script>
+
+</body>
+</html>
